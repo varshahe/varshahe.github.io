@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varsha H E — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0E12;
+    --panel: #12161C;
+    --panel-2: #161B22;
+    --border: #232935;
+    --green: #3DDC97;
+    --amber: #F2B84B;
+    --text: #E8ECF1;
+    --muted: #8B95A5;
+    --radius: 10px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mono{ font-family: 'JetBrains Mono', monospace; }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before{
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--green);
+    display: inline-block;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding: 64px 0 32px;
+  }
+
+  .console{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -30px rgba(0,0,0,0.6);
+  }
+
+  .console-bar{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+
+  .console-bar .dots{ display:flex; gap:6px; }
+  .console-bar .dots span{ width:9px; height:9px; border-radius:50%; background:#2B323E; display:inline-block; }
+  .console-bar .path{ font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+  .console-body{ padding: 36px 32px 32px; }
+
+  .status-row{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 22px;
+  }
+
+  .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(61,220,151,0.6);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(61,220,151,0.55); }
+    70%{ box-shadow: 0 0 0 9px rgba(61,220,151,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(61,220,151,0); }
+  }
+
+  h1{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .role{
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    max-width: 56ch;
+  }
+
+  .metrics{
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .metric .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .metric .num.uptime{ color: var(--amber); }
+  .metric .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .endpoints{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .endpoint{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .endpoint:hover{ border-color: var(--green); transform: translateY(-1px); }
+  .endpoint .m{ color: var(--muted); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 44px 0; border-top: 1px solid var(--border); }
+  section:first-of-type{ border-top: none; }
+
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+  }
+
+  h2.sec-title{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  /* Education */
+  .edu-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .edu-name{ font-weight: 600; font-size: 16px; }
+  .edu-date{ font-family:'JetBrains Mono', monospace; font-size: 12.5px; color: var(--amber); }
+  .edu-sub{ color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+
+  /* Skills */
+  .skill-group{ margin-bottom: 16px; }
+  .skill-group:last-child{ margin-bottom: 0; }
+  .skill-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size: 13.5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  /* Experience */
+  .exp-head{
+    display:flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 6px 20px; margin-bottom: 12px;
+  }
+  .exp-title{ font-weight: 600; font-size: 16px; }
+  .exp-date{ font-family:'JetBrains Mono', monospace; font-size: 12.5px; color: var(--amber); }
+  ul.log{ list-style: none; }
+  ul.log li{
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 14.5px;
+  }
+  ul.log li::before{
+    content: "›";
+    position: absolute; left: 0; top: 0;
+    color: var(--green);
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  /* Projects */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 680px){ .proj-grid{ grid-template-columns: 1fr; } }
+
+  .proj-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .proj-card:hover{ border-color: var(--green); transform: translateY(-2px); }
+
+  .proj-top{
+    display:flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 10px; gap: 10px;
+  }
+  .proj-name{ font-weight: 700; font-size: 15.5px; }
+  .badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(61,220,151,0.35);
+    background: rgba(61,220,151,0.08);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    display:flex; align-items:center; gap:5px;
+  }
+  .badge .bdot{ width:5px; height:5px; border-radius:50%; background: var(--green); }
+
+  .proj-desc{ color: var(--muted); font-size: 13.8px; margin-bottom: 14px; }
+  .proj-desc b{ color: var(--text); font-weight: 600; }
+
+  .stack{ display:flex; flex-wrap:wrap; gap:6px; }
+  .stack span{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  /* Certifications */
+  .cert-list{ display:flex; flex-direction: column; gap: 12px; }
+  .cert{
+    display:flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px dashed var(--border);
+    flex-wrap: wrap; gap: 6px;
+  }
+  .cert:last-child{ border-bottom: none; padding-bottom: 0; }
+  .cert-name{ font-weight: 600; font-size: 14.5px; }
+  .cert-org{ font-family:'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+
+  footer{
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--muted);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Scroll reveal */
+  .reveal{ opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot{ animation: none; }
+    .reveal{ opacity: 1; transform: none; transition: none; }
+  }
+
+  a{ color: inherit; }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--green); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero reveal in">
+    <div class="console">
+      <div class="console-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="path">~/varsha-h-e/profile.log</div>
+      </div>
+      <div class="console-body">
+        <div class="status-row"><span class="dot"></span> status: available for opportunities</div>
+        <h1>Varsha H E</h1>
+        <p class="role">Software developer building web apps, ML models, and cloud &amp; DevOps tooling — currently finishing my B.E. in Computer Science at SIT, Tumakuru.</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="num">2026</div>
+            <div class="label">Graduating</div>
+          </div>
+          <div class="metric">
+            <div class="num">8.5</div>
+            <div class="label">CGPA</div>
+          </div>
+          <div class="metric">
+            <div class="num uptime" id="uptime">—</div>
+            <div class="label">Days interning @ Technomedia</div>
+          </div>
+        </div>
+
+        <div class="endpoints">
+          <a class="endpoint" href="mailto:varshahe.1si22cs192@gmail.com"><span class="m">mail</span> varshahe.1si22cs192@gmail.com</a>
+          <a class="endpoint" href="tel:+918762353116"><span class="m">tel</span> +91 87623 53116</a>
+          <a class="endpoint" href="https://linkedin.com/in/varsha-h-e-90b7a8304" target="_blank" rel="noopener"><span class="m">in</span> varsha-h-e-90b7a8304</a>
+          <a class="endpoint" href="https://github.com/varshahe" target="_blank" rel="noopener"><span class="m">gh</span> varshahe</a>
+          <span class="endpoint" style="cursor:default;"><span class="m">loc</span> Tumakuru, Karnataka</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="eyebrow">// education</div>
+    <div class="panel">
+      <div class="edu-row">
+        <div class="edu-name">Siddaganga Institute of Technology</div>
+        <div class="edu-date">2022 – 2026</div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-sub">Bachelor of Engineering in Computer Science and Engineering — CGPA: 8.5</div>
+        <div class="edu-date mono">Karnataka, India</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">// skills & subjects</div>
+    <div class="panel">
+      <div class="skill-group">
+        <div class="skill-label">Web Development</div>
+        <div class="tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">Node.js</span><span class="tag">ReactJS</span><span class="tag">MongoDB</span>
+          <span class="tag">Spring Boot</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Programming</div>
+        <div class="tags">
+          <span class="tag">C++</span><span class="tag">Java</span><span class="tag">Python (basics)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Subjects</div>
+        <div class="tags">
+          <span class="tag">OOPs</span><span class="tag">Computer Networks</span>
+          <span class="tag">DBMS &amp; SQL</span><span class="tag">Operating Systems</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-label">Other</div>
+        <div class="tags">
+          <span class="tag">Photoshop</span><span class="tag">Canva</span>
+          <span class="tag">Communication</span><span class="tag">Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">// experience log</div>
+    <div class="panel">
+      <div class="exp-head">
+        <div class="exp-title">Technomedia Software Solutions — Software Developer Intern</div>
+        <div class="exp-date">Jan 2026 – Present</div>
+      </div>
+      <ul class="log">
+        <li>Contributing to the development and maintenance of web applications for LabPulse, collaborating with the team to implement features, resolve bugs, and improve performance.</li>
+        <li>Gained hands-on experience with software development, REST API integration, Git version control, and agile practices.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">// projects — deployed services</div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Lab Pulse</div>
+          <div class="badge"><span class="bdot"></span>live</div>
+        </div>
+        <div class="proj-desc">A <b>web-based laboratory monitoring system</b> for real-time tracking of lab computers. Enabled <b>remote system management</b> — restart, shutdown, updates, and cache clearing.</div>
+        <div class="stack"><span>Apps Script</span><span>JavaScript</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Travel Time Prediction</div>
+          <div class="badge"><span class="bdot"></span>trained</div>
+        </div>
+        <div class="proj-desc">A <b>machine learning model</b> that predicts bus travel time using probe-vehicle GPS and traffic data. Improved estimation accuracy through <b>data preprocessing, feature engineering, and predictive modeling</b>.</div>
+        <div class="stack"><span>Python</span><span>Machine Learning</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">WIE Code 2k23 Website</div>
+          <div class="badge"><span class="bdot"></span>deployed</div>
+        </div>
+        <div class="proj-desc">Registration web app for a national-level 12-hour hackathon run by IEEE SIT Student Branch. Built with ReactJS on the front end and Node.js on the back end, hosted on <b>AWS EC2 and S3</b>.</div>
+        <div class="stack"><span>ReactJS</span><span>Node.js</span><span>AWS</span><span>GitHub</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-name">Cloud-Based News Classification</div>
+          <div class="badge"><span class="bdot"></span>running</div>
+        </div>
+        <div class="proj-desc">A <b>cloud-based news classification system</b> that auto-categorizes articles. Leveraged <b>Google Cloud</b> for scalable data processing, storage, and efficient classification.</div>
+        <div class="stack"><span>Google Cloud</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="eyebrow">// certifications</div>
+    <div class="panel">
+      <div class="cert-list">
+        <div class="cert">
+          <div class="cert-name">Introduction to Large Language Models</div>
+          <div class="cert-org">LinkedIn Learning</div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">C++ Essential Training</div>
+          <div class="cert-org">LinkedIn Learning</div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">Supervised Machine Learning: Regression and Classification</div>
+          <div class="cert-org">Coursera</div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">Advanced Data Structures &amp; Algorithms</div>
+          <div class="cert-org">GeeksforGeeks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    built by varsha h e · last deployed 2026
+  </footer>
+
+</div>
+
+<script>
+  // Uptime counter: days since internship start (Jan 1, 2026)
+  var start = new Date(2026, 0, 1).getTime();
+  var now = new Date().getTime();
+  var days = Math.max(0, Math.floor((now - start) / (1000*60*60*24)));
+  document.getElementById('uptime').textContent = days;
+
+  // Scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
